@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Рамазан 2026 — Ауыз ашар / Ауыз бекіту (Жаңақорған)</title>
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --fg:#0b0b0b;
+      --muted:#5b5b5b;
+      --card:#f4f4f4;
+      --border:#d9d9d9;
+    }
+
+    *{ box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+    html, body{
+      margin:0;
+      padding:0;
+      background:var(--bg);
+      color:var(--fg);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      -webkit-text-size-adjust: 100%;
+      touch-action: manipulation; /* double-tap zoom-ды азайтады */
+    }
+
+    .wrap{ max-width:980px; margin:0 auto; padding:18px; }
+    header{
+      display:flex; gap:12px; justify-content:space-between; align-items:flex-end; flex-wrap:wrap;
+      border-bottom:1px solid var(--border); padding-bottom:12px;
+    }
+    h1{ margin:0; font-size:20px; letter-spacing:.2px; }
+    .sub{ margin:6px 0 0; color:var(--muted); font-size:13px; line-height:1.35; }
+
+    .controls{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+    .pill{
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:transparent;
+      color:var(--muted);
+      font-size:12px;
+    }
+    input[type="date"]{
+      background:transparent;
+      border:1px solid var(--border);
+      color:var(--fg);
+      padding:10px 12px;
+      border-radius:12px;
+      font-size:14px;
+      outline:none;
+    }
+    button{
+      cursor:pointer;
+      border:1px solid var(--border);
+      background:var(--fg);
+      color:var(--bg);
+      padding:10px 12px;
+      border-radius:12px;
+      font-weight:700;
+    }
+    button:active{ transform: translateY(1px); }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:14px;
+      margin-top:14px;
+    }
+    @media (max-width: 860px){
+      .grid{ grid-template-columns:1fr; }
+      h1{ font-size:18px; }
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:14px;
+    }
+
+    .hero-img{
+      width:100%;
+      height:auto;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background:#fff;
+      display:block;
+    }
+
+    .label{ color:var(--muted); font-size:12px; margin-bottom:6px; }
+    .bigDate{ font-size:18px; font-weight:800; }
+
+    .times{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      margin-top:12px;
+    }
+    @media (max-width: 520px){
+      .times{ grid-template-columns:1fr; }
+    }
+    .timebox{
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:14px;
+    }
+    .value{
+      font-size:28px;
+      font-weight:900;
+      letter-spacing:.4px;
+      line-height:1.15;
+    }
+    .value small{ font-size:13px; font-weight:700; color:var(--muted); }
+
+    .status{
+      margin-top:12px;
+      padding:12px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background:#fff;
+      font-size:13px;
+      line-height:1.45;
+    }
+    .mono{ font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    .muted{ color:var(--muted); }
+
+    .countdown{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:baseline;
+      margin-top:8px;
+    }
+    .cdBox{
+      border:1px solid var(--border);
+      background:transparent;
+      border-radius:12px;
+      padding:10px 12px;
+      min-width:110px;
+    }
+    .cdTitle{ font-size:12px; color:var(--muted); margin-bottom:6px; }
+    .cdValue{ font-size:18px; font-weight:900; }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Рамазан 2026 — Жаңақорған</h1>
+        <div class="sub"></div>
+      </div>
+
+      <div class="controls">
+        <span class="pill" id="todayPill">Бүгін: —</span>
+        <input id="datePick" type="date" />
+        <button id="goToday" type="button">Бүгін</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <img class="hero-img" src="ramazan-2026-janakorgan.jpg" alt="Рамазан 2026 кестесі (Жаңақорған)" />
+
+      </div>
+
+      <div class="card">
+        <div class="label">Таңдалған күн</div>
+        <div class="bigDate" id="prettyDate">—</div>
+
+        <div class="times">
+          <div class="timebox">
+            <div class="label">Ауыз бекіту (Таң)</div>
+            <div class="value mono" id="suhur">—</div>
+            <div class="muted" style="font-size:12px;margin-top:6px">Сәресі бітетін уақыт</div>
+          </div>
+          <div class="timebox">
+            <div class="label">Ауыз ашар (Ақшам)</div>
+            <div class="value mono" id="iftar">—</div>
+            <div class="muted" style="font-size:12px;margin-top:6px">Ауызашар уақыты</div>
+          </div>
+        </div>
+
+        <div class="status" id="statusLine">
+        
+          <div class="countdown">
+            <div class="cdBox">
+              <div class="cdTitle" id="nextTitle">Келесі уақыт</div>
+              <div class="cdValue mono" id="nextTime">—</div>
+            </div>
+            <div class="cdBox">
+              <div class="cdTitle">Уақыт</div>
+              <div class="cdValue mono" id="cd">—</div>
+            </div>
+          </div>
+          <div class="muted" style="" id="hint">—</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // Жаңақорған — Рамазан 2026 ("Таң" және "Ақшам")
+  const RAMAZAN = {
+    "2026-02-19": { suhur: "06:05", iftar: "18:09" },
+    "2026-02-20": { suhur: "06:03", iftar: "18:10" },
+    "2026-02-21": { suhur: "06:02", iftar: "18:12" },
+    "2026-02-22": { suhur: "06:01", iftar: "18:13" },
+    "2026-02-23": { suhur: "05:59", iftar: "18:14" },
+    "2026-02-24": { suhur: "05:57", iftar: "18:16" },
+    "2026-02-25": { suhur: "05:56", iftar: "18:17" },
+    "2026-02-26": { suhur: "05:54", iftar: "18:18" },
+    "2026-02-27": { suhur: "05:53", iftar: "18:19" },
+    "2026-02-28": { suhur: "05:51", iftar: "18:21" },
+
+    "2026-03-01": { suhur: "05:50", iftar: "18:22" },
+    "2026-03-02": { suhur: "05:48", iftar: "18:23" },
+    "2026-03-03": { suhur: "05:46", iftar: "18:25" },
+    "2026-03-04": { suhur: "05:45", iftar: "18:26" },
+    "2026-03-05": { suhur: "05:43", iftar: "18:27" },
+    "2026-03-06": { suhur: "05:41", iftar: "18:29" },
+    "2026-03-07": { suhur: "05:39", iftar: "18:30" },
+    "2026-03-08": { suhur: "05:38", iftar: "18:31" },
+    "2026-03-09": { suhur: "05:36", iftar: "18:32" },
+    "2026-03-10": { suhur: "05:34", iftar: "18:34" },
+    "2026-03-11": { suhur: "05:32", iftar: "18:35" },
+    "2026-03-12": { suhur: "05:30", iftar: "18:36" },
+    "2026-03-13": { suhur: "05:29", iftar: "18:37" },
+    "2026-03-14": { suhur: "05:27", iftar: "18:39" },
+    "2026-03-15": { suhur: "05:25", iftar: "18:40" },
+    "2026-03-16": { suhur: "05:23", iftar: "18:41" },
+    "2026-03-17": { suhur: "05:21", iftar: "18:42" },
+    "2026-03-18": { suhur: "05:19", iftar: "18:44" },
+    "2026-03-19": { suhur: "05:17", iftar: "18:45" }
+  };
+
+  const el = (id) => document.getElementById(id);
+  const datePick = el("datePick");
+  const suhurEl = el("suhur");
+  const iftarEl = el("iftar");
+  const prettyDateEl = el("prettyDate");
+  const todayPill = el("todayPill");
+
+  const nextTitle = el("nextTitle");
+  const nextTime = el("nextTime");
+  const cd = el("cd");
+  const hint = el("hint");
+
+  function pad(n){ return String(n).padStart(2,"0"); }
+  function toISODate(d){ return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
+  function pretty(iso){
+    const [y,m,d] = iso.split("-").map(Number);
+    return `${pad(d)}.${pad(m)}.${y}`;
+  }
+  function mkLocalDateTime(iso, hhmm){
+    // iso: YYYY-MM-DD, hhmm: HH:MM  -> local Date
+    const [y,m,d] = iso.split("-").map(Number);
+    const [hh,mm] = hhmm.split(":").map(Number);
+    return new Date(y, m-1, d, hh, mm, 0, 0);
+  }
+  function fmtHMS(ms){
+    if (ms < 0) ms = 0;
+    const totalSec = Math.floor(ms/1000);
+    const h = Math.floor(totalSec/3600);
+    const m = Math.floor((totalSec%3600)/60);
+    const s = totalSec%60;
+    return `${pad(h)}:${pad(m)}:${pad(s)}`;
+  }
+
+  let timer = null;
+
+  function updateCountdown(selectedISO){
+    const data = RAMAZAN[selectedISO];
+    if(!data){
+      nextTitle.textContent = "Кері санау";
+      nextTime.textContent = "—";
+      cd.textContent = "—";
+      hint.textContent = "Бұл күн кестеде жоқ (19.02.2026 — 19.03.2026).";
+      return;
+    }
+
+    const now = new Date();
+    const todayISO = toISODate(now);
+
+    // Негізгі логика:
+    // - Егер таңдалған күн бүгін болса: келесі уақытқа (таң немесе ақшам) дейін санаймыз
+    // - Егер басқа күн болса: сол күннің ауыз ашарына дейін санаймыз (ақшам)
+    if(selectedISO !== todayISO){
+      const target = mkLocalDateTime(selectedISO, data.iftar);
+      nextTitle.textContent = "Ауыз ашар";
+      nextTime.textContent = data.iftar;
+      cd.textContent = fmtHMS(target - now);
+      hint.textContent = `Таңдалған күн (${pretty(selectedISO)}) үшін кері санау ауыз ашарға дейін көрсетіледі.`;
+      return;
+    }
+
+    const suhurT = mkLocalDateTime(selectedISO, data.suhur);
+    const iftarT = mkLocalDateTime(selectedISO, data.iftar);
+
+    // Таңға дейін бе?
+    if(now < suhurT){
+      nextTitle.textContent = "Ауыз бекіту";
+      nextTime.textContent = data.suhur;
+      cd.textContent = fmtHMS(suhurT - now);
+      hint.textContent = `Бүгін ${pretty(selectedISO)}: ауыз бекіту — ${data.suhur}, ауыз ашар — ${data.iftar}.`;
+      return;
+    }
+
+    // Ақшамға дейін бе?
+    if(now < iftarT){
+      nextTitle.textContent = "Ауыз ашар";
+      nextTime.textContent = data.iftar;
+      cd.textContent = fmtHMS(iftarT - now);
+      hint.textContent = `Бүгін ${pretty(selectedISO)}: ауыз ашарға дейін кері санау жүріп тұр.`;
+      return;
+    }
+
+    // Екеуі де өтіп кетті
+    nextTitle.textContent = "Бүгін аяқталды";
+    nextTime.textContent = "—";
+    cd.textContent = "00:00:00";
+    hint.textContent = "Бүгінгі ауыз бекіту мен ауыз ашар уақыты өтіп кетті. Келесі күнді таңдаңыз.";
+  }
+
+  function render(iso){
+    datePick.value = iso;
+    prettyDateEl.textContent = pretty(iso);
+
+    const data = RAMAZAN[iso];
+    if(!data){
+      suhurEl.textContent = "—";
+      iftarEl.textContent = "—";
+    } else {
+      suhurEl.innerHTML = `${data.suhur} <small>(Таң)</small>`;
+      iftarEl.innerHTML = `${data.iftar} <small>(Ақшам)</small>`;
+    }
+
+    // Таймерді қайта іске қосу
+    if(timer) clearInterval(timer);
+    updateCountdown(iso);
+    timer = setInterval(() => updateCountdown(iso), 1000);
+  }
+
+  // Init
+  const now = new Date();
+  const todayISO = toISODate(now);
+  todayPill.textContent = `Бүгін: ${pretty(todayISO)}`;
+
+  // Егер бүгін кестеде жоқ болса, сіз берген мысал ретінде 2026-03-01 ашылады
+  const defaultISO = RAMAZAN[todayISO] ? todayISO : "2026-03-01";
+  render(defaultISO);
+
+  datePick.addEventListener("change", () => render(datePick.value));
+  el("goToday").addEventListener("click", () => render(RAMAZAN[todayISO] ? todayISO : defaultISO));
+
+  // Кейбір браузерлерде pinch-zoom бәрібір қалуы мүмкін (iOS Safari).
+  // Бірақ meta viewport + touch-action ең жиі көмектесетін тәсіл.
+</script>
+</body>
+</html>
